@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #000000;
+    color: #E5E7EB;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.font-display {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050709;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FF9900;
+  border-radius: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.bb-grid-cell {
+  border: 1px solid #1E2530;
+  background: #080B0E;
+}
+
+.bb-header-bar {
+  background: linear-gradient(90deg, #141920 0%, #0B0E13 100%);
+  border-bottom: 1px solid #2A3441;
+}
+
+.bb-key {
+  background: #FF9900;
+  color: #000000;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 2px;
+  font-size: 10px;
+}
+
+.bb-key-tiffany {
+  background: #0ABAB5;
+  color: #000000;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 2px;
+  font-size: 10px;
+}
+
+@keyframes pulseLive {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.live-dot {
+  animation: pulseLive 1.4s infinite;
+}
+
+@keyframes flashGreen {
+  0% { background-color: rgba(0, 230, 118, 0.3); }
+  100% { background-color: transparent; }
+}
+
+@keyframes flashRed {
+  0% { background-color: rgba(255, 59, 48, 0.3); }
+  100% { background-color: transparent; }
+}
+
+.tick-up {
+  animation: flashGreen 0.6s ease-out;
+}
+
+.tick-down {
+  animation: flashRed 0.6s ease-out;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Malaika Ads — Alien Supervisory Bloomberg Terminal",
+  "description": "Real-time 8-network ad exchange, Kampala treasury ledger, campaign dispatch console, and alien-grade omniscient website monitoring, supervision, and alerting terminal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

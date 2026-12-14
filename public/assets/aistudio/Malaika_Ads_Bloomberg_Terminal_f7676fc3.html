@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MALAIKA ADS // BLOOMBERG TERMINAL (MLK-TERM v2026)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mono: ['JetBrains Mono', 'monospace'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        bb: {
+                            bg: '#000000',
+                            panel: '#0A0D10',
+                            panelAlt: '#11161C',
+                            border: '#1F2937',
+                            amber: '#FF9900',
+                            amberSoft: '#FFB84D',
+                            tiffany: '#0ABAB5',
+                            tiffanyLight: '#81D8D0',
+                            up: '#00E676',
+                            down: '#FF3B30',
+                            cyan: '#00D8FF',
+                            espresso: '#181311',
+                            gold: '#996515'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #000000;
+            color: #E5E7EB;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            line-height: 1.35;
+        }
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050709;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FF9900;
+            border-radius: 2px;
+        }
+        .bb-grid-cell {
+            border: 1px solid #1E2530;
+            background: #080B0E;
+        }
+        .bb-header-bar {
+            background: linear-gradient(90deg, #141920 0%, #0B0E13 100%);
+            border-bottom: 1px solid #2A3441;
+        }
+        .bb-key {
+            background: #FF9900;
+            color: #000000;
+            font-weight: 800;
+            padding: 1px 5px;
+            border-radius: 2px;
+            font-size: 10px;
+        }
+        .bb-key-tiffany {
+            background: #0ABAB5;
+            color: #000000;
+            font-weight: 800;
+            padding: 1px 5px;
+            border-radius: 2px;
+            font-size: 10px;
+        }
+        @keyframes pulseLive {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+        .live-dot {
+            animation: pulseLive 1.4s infinite;
+        }
+        @keyframes flashGreen {
+            0% { background-color: rgba(0, 230, 118, 0.32); }
+            100% { background-color: transparent; }
+        }
+        @keyframes flashRed {
+            0% { background-color: rgba(255, 59, 48, 0.32); }
+            100% { background-color: transparent; }
+        }
+        .tick-up { animation: flashGreen 0.6s ease-out; }
+        .tick-down { animation: flashRed 0.6s ease-out; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-black text-gray-200 selection:bg-[#FF9900] selection:text-black overflow-x-hidden">
+
+    <!-- ===================================================================== -->
+    <!-- BLOOMBERG TOP SYSTEM RIBBON & REAL-TIME KAMPALA/GLOBAL EXCHANGE TICKER -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-50 bg-[#050709] border-b border-[#FF9900]/60">
+        <!-- Row 1: Terminal Identity, Function Keys & Live EAT Clock -->
+        <div class="px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#1E2530]">
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-1.5 bg-[#FF9900] text-black px-2 py-0.5 font-extrabold tracking-wider text-xs rounded-xs">
+                    <span>MLK-TERM</span>
+                    <span class="bg-black text-[#FF9900] px-1 text-[10px]">PRO</span>
+                </div>
+                <span class="font-extrabold text-[#0ABAB5] tracking-widest text-xs">MALAIKA ADS // EXECUTIVE SUPERVISORY TERMINAL</span>
+                <span class="hidden md:inline-flex items-center gap-1.5 text-[11px] text-[#00E676]">
+                    <span class="w-2 h-2 rounded-full bg-[#00E676] live-dot"></span>
+                    <span>KLA-NODE-01 ONLINE</span>
+                </span>
+                <span id="alien-threat-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#0ABAB5]/20 border border-[#0ABAB5] text-[#81D8D0] text-[10px] font-extrabold tracking-widest">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#0ABAB5] animate-ping"></span>
+                    <span>OMNISCIENT RADAR: DEFCON-5</span>
+                </span>
+            </div>
+
+            <!-- Function Key Navigation Shortcuts -->
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <button type="button" onclick="execCommand('MKTS')" class="px-2 py-0.5 bg-[#12171E] hover:bg-[#1E2631] border border-[#2D3748] text-gray-200 flex items-center gap-1 rounded-xs">
+                    <span class="bb-key">F1</span><span>MKTS</span>
+                </button>
+                <button type="button" onclick="execCommand('HANDLES')" class="px-2 py-0.5 bg-[#12171E] hover:bg-[#1E2631] border border-[#2D3748] text-gray-200 flex items-center gap-1 rounded-xs">
+                    <span class="bb-key">F2</span><span>HANDLES</span>
+                </button>
+                <button type="button" onclick="execCommand('TREASURY')" class="px-2 py-0.5 bg-[#12171E] hover:bg-[#1E2631] border border-[#2D3748] text-gray-200 flex items-center gap-1 rounded-xs">
+                    <span class="bb-key">F3</span><span>TREASURY</span>
+                </button>
+                <button type="button" onclick="execCommand('DISPATCH')" class="px-2 py-0.5 bg-[#12171E] hover:bg-[#1E2631] border border-[#2D3748] text-gray-200 flex items-center gap-1 rounded-xs">
+                    <span class="bb-key-tiffany">F4</span><span>DISPATCH</span>
+                </button>
+                <button type="button" onclick="execCommand('QA')" class="px-2 py-0.5 bg-[#12171E] hover:bg-[#1E2631] border border-[#2D3748] text-gray-200 flex items-center gap-1 rounded-xs">
+                    <span class="bb-key">F5</span><span>QA/GOV</span>
+                </button>
+                <button type="button" onclick="execCommand('RADAR')" class="px-2 py-0.5 bg-[#12171E] hover:bg-[#0ABAB5] hover:text-black border border-[#0ABAB5] text-[#81D8D0] flex items-center gap-1 rounded-xs font-extrabold">
+                    <span class="bb-key-tiffany">F6</span><span>ALIEN RADAR</span>
+                </button>
+                <button type="button" id="btn-audio-sentry" onclick="toggleAcousticSentry()" class="px-2 py-0.5 bg-[#12171E] hover:bg-[#1E2631] border border-[#FF9900]/60 text-[#FF9900] font-bold rounded-xs">
+                    🔊 SONIC ALERT: ON
+                </button>
+                <button type="button" onclick="exportTerminalReport()" class="px-2 py-0.5 bg-[#996515] hover:bg-[#B3781B] text-white font-bold rounded-xs">
+                    ↓ EXPORT JSON/CSV
+                </button>
+            </div>
+
+            <div class="flex items-center gap-3 text-[11px]">
+                <span class="text-[#81D8D0] font-bold">FX: 1 USD = <span id="fx-rate-display" class="text-[#FF9900]">3,700 UGX</span></span>
+                <span id="eat-clock" class="text-white font-extrabold bg-[#11161C] px-2 py-0.5 border border-[#2D3748]">--:--:-- EAT</span>
+            </div>
+        </div>
+
+        <!-- Row 2: Bloomberg Command Line Input (<GO>) -->
+        <div class="px-3 py-1.5 bg-[#090C10] flex flex-wrap items-center gap-2 border-b border-[#1E2530]">
+            <span class="text-[#FF9900] font-extrabold text-xs">MLK&gt;</span>
+            <form onsubmit="handleCommandSubmit(event)" class="flex-1 flex items-center gap-2 min-w-[240px]">
+                <input
+                    id="terminal-cmd-input"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Enter command: BROADCAST ALL | SOLO META | TOPUP 500 | ADD HANDLE @name tiktok | APPROVE ALL | SIMULATE 7D | HELP"
+                    class="w-full bg-[#000000] border border-[#FF9900]/60 focus:border-[#0ABAB5] text-[#FF9900] placeholder-gray-600 px-2.5 py-1 text-xs font-bold uppercase tracking-wider focus:outline-none"
+                >
+                <button type="submit" class="px-3 py-1 bg-[#00E676] hover:bg-[#00C853] text-black font-extrabold text-xs tracking-wider rounded-xs shrink-0">
+                    &lt;GO&gt;
+                </button>
+            </form>
+            <div id="cmd-feedback" class="text-[11px] text-[#81D8D0] font-bold truncate max-w-md">
+                READY // TYPE 'HELP' FOR SUPERVISOR COMMANDS
+            </div>
+        </div>
+
+        <!-- Row 3: Live Streaming 8-Network Ad Exchange Ticker Tape -->
+        <div class="bg-[#030405] px-3 py-1 overflow-hidden border-b border-[#1E2530]">
+            <div id="live-ticker-strip" class="flex items-center gap-6 whitespace-nowrap text-[11px] font-bold overflow-x-auto no-scrollbar"></div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- CRITICAL ALIEN ALERT BANNER (FLASHES ON ANOMALY / POLICY / DRAIN)     -->
+    <!-- ===================================================================== -->
+    <div id="alien-alert-ribbon" class="hidden bg-[#FF3B30] text-black px-3 py-1.5 flex items-center justify-between gap-2 font-extrabold text-xs tracking-wider border-b-2 border-white">
+        <div class="flex items-center gap-2">
+            <span class="px-1.5 py-0.5 bg-black text-[#FF3B30] text-[10px]">⚠ SENTRY INTERCEPT</span>
+            <span id="alien-alert-text">ANOMALY DETECTED ON KAMPALA NODE</span>
+        </div>
+        <div class="flex items-center gap-2">
+            <button type="button" onclick="neutralizeAnomaly()" class="px-2.5 py-0.5 bg-black text-[#00E676] text-[10px] font-extrabold">NEUTRALIZE &amp; LOCK</button>
+            <button type="button" onclick="dismissAlienAlert()" class="px-2 py-0.5 bg-black/80 text-white text-[10px]">DISMISS</button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- EXECUTIVE KPI TELEMETRY BAR (PROJECT BALANCE SHEET & REACH METRICS)   -->
+    <!-- ===================================================================== -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-b border-[#1E2530] bg-[#06080B]">
+        <div class="p-2.5 border-r border-b lg:border-b-0 border-[#1E2530]">
+            <div class="flex justify-between text-[10px] text-gray-400">
+                <span>AVAILABLE WALLET</span>
+                <span class="text-[#00E676]">LIQUID</span>
+            </div>
+            <div id="kpi-wallet-ugx" class="text-sm font-extrabold text-white mt-0.5">UGX 2,960,000</div>
+            <div id="kpi-wallet-usd" class="text-[11px] text-[#0ABAB5] font-bold">$800.00 USD</div>
+        </div>
+
+        <div class="p-2.5 border-r border-b lg:border-b-0 border-[#1E2530]">
+            <div class="flex justify-between text-[10px] text-gray-400">
+                <span>ACTIVE ESCROW</span>
+                <span class="text-[#FF9900]">4 SETS</span>
+            </div>
+            <div id="kpi-escrow-ugx" class="text-sm font-extrabold text-[#FF9900] mt-0.5">UGX 1,110,000</div>
+            <div id="kpi-escrow-usd" class="text-[11px] text-gray-400 font-bold">$300.00 USD</div>
+        </div>
+
+        <div class="p-2.5 border-r border-b lg:border-b-0 border-[#1E2530]">
+            <div class="flex justify-between text-[10px] text-gray-400">
+                <span>SETTLED PAYOUTS</span>
+                <span class="text-[#00E676]">100% RECON</span>
+            </div>
+            <div id="kpi-payouts-ugx" class="text-sm font-extrabold text-[#00E676] mt-0.5">UGX 5,180,000</div>
+            <div id="kpi-payouts-usd" class="text-[11px] text-gray-400 font-bold">$1,400.00 USD</div>
+        </div>
+
+        <div class="p-2.5 border-r border-b lg:border-b-0 border-[#1E2530]">
+            <div class="flex justify-between text-[10px] text-gray-400">
+                <span>ACTIVE HANDLE REACH</span>
+                <span id="kpi-handles-ratio" class="text-[#81D8D0]">4 / 5 LIVE</span>
+            </div>
+            <div id="kpi-total-followers" class="text-sm font-extrabold text-white mt-0.5">256.6K FOLLOWERS</div>
+            <div class="text-[11px] text-[#00E676] font-bold">+14.2% WoW GROWTH</div>
+        </div>
+
+        <div class="p-2.5 border-r border-[#1E2530]">
+            <div class="flex justify-between text-[10px] text-gray-400">
+                <span>BLENDED CPM / ROAS</span>
+                <span class="text-[#0ABAB5]">2026 BENCH</span>
+            </div>
+            <div id="kpi-blended-cpm" class="text-sm font-extrabold text-[#81D8D0] mt-0.5">$11.45 / 1K</div>
+            <div class="text-[11px] text-[#FF9900] font-bold">AVG ROAS: 4.92×</div>
+        </div>
+
+        <div class="p-2.5">
+            <div class="flex justify-between text-[10px] text-gray-400">
+                <span>COMPLIANCE &amp; QA GATE</span>
+                <span id="kpi-gate-pill" class="text-[#FF9900]">DRAFT</span>
+            </div>
+            <div id="kpi-qa-status" class="text-sm font-extrabold text-[#00E676] mt-0.5">PRE-FLIGHT PASS</div>
+            <div class="text-[11px] text-gray-400 font-bold">KLA DISPATCH READY</div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN BLOOMBERG MULTI-PANE WORKSPACE GRID (12-COLUMN MATRIX)           -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 p-2 grid grid-cols-1 lg:grid-cols-12 gap-2">
+
+        <!-- ================================================================= -->
+        <!-- PANE 1 (LEFT 5 COLS): 8-NETWORK LIVE AD EXCHANGE & CPM/CPC MATRIX -->
+        <!-- ================================================================= -->
+        <div class="lg:col-span-5 flex flex-col gap-2">
+            <!-- Panel 1A: 8-Platform Real 2026 Market Order Book -->
+            <section id="pane-markets" class="bb-grid-cell flex flex-col">
+                <div class="bb-header-bar px-2.5 py-1.5 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="bb-key">1</span>
+                        <span class="font-extrabold text-[#FF9900] tracking-wider">MLK AD EXCHANGE // 8-NETWORK 2026 RATE MATRIX</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <button type="button" onclick="setSoloMeta()" class="px-2 py-0.5 bg-[#1A222D] hover:bg-[#FF9900] hover:text-black text-[10px] font-bold border border-[#2D3748]">SOLO META</button>
+                        <button type="button" onclick="broadcastAll()" class="px-2 py-0.5 bg-[#0ABAB5] hover:bg-[#81D8D0] text-black text-[10px] font-extrabold">ALL ON</button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-[11px]">
+                        <thead>
+                            <tr class="bg-[#0E1319] text-[#FF9900] border-b border-[#1F2937]">
+                                <th class="py-1.5 px-2">TICKER / NETWORK</th>
+                                <th class="py-1.5 px-2 text-right">CPM ($)</th>
+                                <th class="py-1.5 px-2 text-right">CPM (UGX)</th>
+                                <th class="py-1.5 px-2 text-right">CPC ($)</th>
+                                <th class="py-1.5 px-2 text-right">CHG%</th>
+                                <th class="py-1.5 px-2 text-center">STATE</th>
+                            </tr>
+                        </thead>
+                        <tbody id="exchange-table-body" class="divide-y divide-[#161D26]"></tbody>
+                    </table>
+                </div>
+
+                <!-- Live Canvas Depth & Yield Sparkline Chart -->
+                <div class="p-2.5 border-t border-[#1E2530] bg-[#050709]">
+                    <div class="flex items-center justify-between text-[10px] mb-1">
+                        <span class="text-[#81D8D0] font-bold">REAL-TIME CPM VOLATILITY &amp; YIELD CURVE (KAMPALA / GLOBAL AUCTION)</span>
+                        <span id="chart-selected-net" class="text-[#FF9900] font-extrabold">COMPOSITE INDEX</span>
+                    </div>
+                    <canvas id="cpm-sparkline-canvas" height="105" class="w-full h-[105px] block bg-[#020304] border border-[#1A222C]"></canvas>
+                </div>
+            </section>
+
+            <!-- Panel 1B: Handle Registry & Liquidity Supervision -->
+            <section id="pane-handles" class="bb-grid-cell flex flex-col">
+                <div class="bb-header-bar px-2.5 py-1.5 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="bb-key-tiffany">2</span>
+                        <span class="font-extrabold text-[#0ABAB5] tracking-wider">CREATOR HANDLE REGISTRY &amp; NODE ALLOCATION</span>
+                    </div>
+                    <span id="handle-node-summary" class="text-[10px] text-[#81D8D0] font-bold">4 ACTIVE NODES</span>
+                </div>
+
+                <div class="overflow-x-auto max-h-52 overflow-y-auto">
+                    <table class="w-full text-left border-collapse text-[11px]">
+                        <thead>
+                            <tr class="bg-[#0E1319] text-[#81D8D0] border-b border-[#1F2937]">
+                                <th class="py-1.5 px-2">HANDLE ID</th>
+                                <th class="py-1.5 px-2">NETWORK</th>
+                                <th class="py-1.5 px-2 text-right">AUDIENCE</th>
+                                <th class="py-1.5 px-2 text-right">EST. YIELD/DAY</th>
+                                <th class="py-1.5 px-2 text-center">ROUTE</th>
+                            </tr>
+                        </thead>
+                        <tbody id="handles-table-body" class="divide-y divide-[#161D26]"></tbody>
+                    </table>
+                </div>
+
+                <!-- Quick Register Handle Bar -->
+                <form onsubmit="registerNewHandle(event)" class="p-2 border-t border-[#1E2530] bg-[#0B0F14] flex flex-wrap sm:flex-nowrap items-center gap-1.5">
+                    <input type="text" id="term-new-handle" placeholder="@newcreator.ug" required class="flex-1 bg-black border border-[#2D3748] focus:border-[#0ABAB5] px-2 py-1 text-[11px] text-white font-bold focus:outline-none">
+                    <select id="term-new-platform" class="bg-black border border-[#2D3748] px-2 py-1 text-[11px] text-[#FF9900] font-bold focus:outline-none">
+                        <option value="meta">META</option>
+                        <option value="instagram">INSTAGRAM</option>
+                        <option value="facebook">FACEBOOK</option>
+                        <option value="tiktok">TIKTOK</option>
+                        <option value="youtube">YOUTUBE</option>
+                        <option value="linkedin">LINKEDIN</option>
+                        <option value="x">X</option>
+                        <option value="snapchat">SNAPCHAT</option>
+                    </select>
+                    <input type="text" id="term-new-followers" value="25.0K" class="w-16 bg-black border border-[#2D3748] px-2 py-1 text-[11px] text-[#81D8D0] font-bold text-right focus:outline-none">
+                    <button type="submit" class="px-2.5 py-1 bg-[#FF9900] hover:bg-[#FFB84D] text-black font-extrabold text-[11px] shrink-0">+ BIND NODE</button>
+                </form>
+            </section>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- PANE 2 (CENTER 4 COLS): CAMPAIGN EXECUTION & DISPATCH CONSOLE     -->
+        <!-- ================================================================= -->
+        <div class="lg:col-span-4 flex flex-col gap-2">
+            <!-- Panel 2A: Campaign Order Ticket & Real-Time Cost Calculator -->
+            <section id="pane-dispatch" class="bb-grid-cell flex flex-col">
+                <div class="bb-header-bar px-2.5 py-1.5 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="bb-key">3</span>
+                        <span class="font-extrabold text-[#FF9900] tracking-wider">CAMPAIGN EXECUTION &amp; DISPATCH TICKET</span>
+                    </div>
+                    <span id="ticket-lock-indicator" class="text-[10px] font-extrabold text-[#00E676]">UNLOCKED</span>
+                </div>
+
+                <div class="p-2.5 space-y-2.5">
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[10px] text-gray-400 mb-0.5">CAMPAIGN OBJECTIVE</label>
+                            <select id="term-objective" onchange="recalculateTerminal()" class="w-full bg-black border border-[#2D3748] px-2 py-1 text-[11px] text-white font-bold focus:outline-none focus:border-[#FF9900]">
+                                <option value="Website Traffic & Clicks">TRAFFIC &amp; CLICKS</option>
+                                <option value="Sales & Direct Conversions" selected>SALES &amp; CONVERSIONS</option>
+                                <option value="Brand Awareness & Reach">AWARENESS &amp; REACH</option>
+                                <option value="Lead Generation Form">LEAD GENERATION</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-gray-400 mb-0.5">TARGET REGION</label>
+                            <input type="text" id="term-region" value="Kampala, Nairobi • 21-45" oninput="recalculateTerminal()" class="w-full bg-black border border-[#2D3748] px-2 py-1 text-[11px] text-[#81D8D0] font-bold focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] text-gray-400 mb-0.5">CAMPAIGN HEADLINE (MAX 65 CHARS ABOVE FOLD)</label>
+                        <input type="text" id="term-headline" value="Launch Across Every Social Handle in One Click" oninput="recalculateTerminal()" class="w-full bg-black border border-[#2D3748] px-2 py-1 text-[11px] text-white font-bold focus:outline-none focus:border-[#0ABAB5]">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-[10px] text-gray-400 mb-0.5">
+                            <span>PRIMARY AD COPY</span>
+                            <span id="term-copy-len" class="text-[#0ABAB5]">124 / 280</span>
+                        </div>
+                        <textarea id="term-copy" rows="2" maxlength="280" oninput="recalculateTerminal()" class="w-full bg-black border border-[#2D3748] px-2 py-1 text-[11px] text-gray-200 focus:outline-none focus:border-[#0ABAB5]">Connect your brand with verified audiences across Meta, Instagram, Facebook, and TikTok with real 2026 per-platform rates.</textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] text-gray-400 mb-0.5">DESTINATION URL &amp; ATTRIBUTION UTM</label>
+                        <input type="text" id="term-url" value="https://malaikaads.ug/kampala-stride?utm_source=mlk_term&utm_campaign=launch" oninput="recalculateTerminal()" class="w-full bg-black border border-[#2D3748] px-2 py-1 text-[11px] text-[#FF9900] font-bold focus:outline-none">
+                    </div>
+
+                    <!-- Capital Allocation Controls -->
+                    <div class="p-2 bg-[#0D1218] border border-[#1F2937] space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] text-gray-400">DAILY BASE BUDGET (USD / UGX)</span>
+                            <span id="term-budget-readout" class="text-xs font-extrabold text-[#FF9900]">$20.00 / UGX 74,000</span>
+                        </div>
+                        <input type="range" id="term-budget-slider" min="5" max="300" step="5" value="20" oninput="recalculateTerminal()" class="w-full accent-[#FF9900] cursor-pointer">
+
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button type="button" id="btn-alloc-per" onclick="setAllocationMode('per_platform')" class="py-1 px-2 bg-[#FF9900] text-black font-extrabold text-[10px]">
+                                BASE PER PLATFORM
+                            </button>
+                            <button type="button" id="btn-alloc-split" onclick="setAllocationMode('split')" class="py-1 px-2 bg-[#141A22] text-gray-300 border border-[#2D3748] font-bold text-[10px]">
+                                SPLIT ACROSS SELECTED
+                            </button>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-1">
+                            <span class="text-[10px] text-gray-400">FLIGHT DURATION</span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="stepDuration(-1)" class="px-2 py-0.5 bg-[#1A222D] hover:bg-[#2D3748] text-white font-bold">-</button>
+                                <span id="term-duration-val" class="text-xs font-extrabold text-[#81D8D0] w-16 text-center">5 DAYS</span>
+                                <button type="button" onclick="stepDuration(1)" class="px-2 py-0.5 bg-[#1A222D] hover:bg-[#2D3748] text-white font-bold">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Itemized Order Ledger Summary -->
+                    <div class="border border-[#1E2530] bg-[#050709] p-2 space-y-1">
+                        <div class="flex justify-between text-[11px]">
+                            <span class="text-gray-400">DAILY COMBINED BURN:</span>
+                            <span id="term-daily-burn" class="font-extrabold text-white">$83.65 (UGX 309,505)</span>
+                        </div>
+                        <div class="flex justify-between text-[11px]">
+                            <span class="text-gray-400">PROJECTED IMPRESSIONS:</span>
+                            <span id="term-est-impressions" class="font-extrabold text-[#0ABAB5]">36,420 REACH</span>
+                        </div>
+                        <div class="flex justify-between text-xs pt-1 border-t border-[#1E2530]">
+                            <span class="text-[#FF9900] font-extrabold">TOTAL CAMPAIGN COMMITMENT:</span>
+                            <span id="term-total-commitment" class="font-extrabold text-[#00E676]">$418.25 (UGX 1,547,525)</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="executeCampaignDispatch()" class="py-2 px-3 bg-[#00E676] hover:bg-[#00C853] text-black font-extrabold text-xs tracking-wider">
+                            ⚡ EXECUTE DISPATCH
+                        </button>
+                        <button type="button" onclick="allocateToEscrow()" class="py-2 px-3 bg-[#996515] hover:bg-[#B3781B] text-white font-extrabold text-xs tracking-wider">
+                            🔒 LOCK IN ESCROW
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel 2B: Verified Footwear & Retail ROAS Benchmark Feed -->
+            <section class="bb-grid-cell flex flex-col">
+                <div class="bb-header-bar px-2.5 py-1.5 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="bb-key-tiffany">4</span>
+                        <span class="font-extrabold text-[#0ABAB5] tracking-wider">VERIFIED CASE TELEMETRY // SHOE &amp; RETAIL ROAS</span>
+                    </div>
+                    <span class="text-[10px] text-[#00E676] font-bold">AUDITED</span>
+                </div>
+                <div class="p-2.5 space-y-2 text-[11px]">
+                    <div class="p-2 bg-[#0D1218] border-l-2 border-[#0ABAB5] flex items-center justify-between">
+                        <div>
+                            <div class="font-extrabold text-white">SHOE-CAM-204 // @nakaserokicks</div>
+                            <div class="text-gray-400 text-[10px]">Meta • IG • TikTok | Spend: UGX 925,000 ($250)</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-[#00E676] font-extrabold">ROAS 4.80×</div>
+                            <div class="text-[#81D8D0] text-[10px]">340 PAIRS SOLD</div>
+                        </div>
+                    </div>
+                    <div class="p-2 bg-[#0D1218] border-l-2 border-[#FF9900] flex items-center justify-between">
+                        <div>
+                            <div class="font-extrabold text-white">SHOE-CAM-319 // @kolololeather</div>
+                            <div class="text-gray-400 text-[10px]">Instagram • Facebook | Spend: UGX 666,000 ($180)</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-[#00E676] font-extrabold">ROAS 5.20×</div>
+                            <div class="text-[#81D8D0] text-[10px]">265 PAIRS SOLD</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- PANE 3 (RIGHT 3 COLS): TREASURY LEDGER, GOVERNANCE & AUDIT TAPE   -->
+        <!-- ================================================================= -->
+        <div class="lg:col-span-3 flex flex-col gap-2">
+            <!-- Panel 3A: Treasury & Settlement Ledger (MLK-8841 Series) -->
+            <section id="pane-treasury" class="bb-grid-cell flex flex-col">
+                <div class="bb-header-bar px-2.5 py-1.5 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="bb-key">5</span>
+                        <span class="font-extrabold text-[#FF9900] tracking-wider">TREASURY &amp; SETTLEMENT LEDGER</span>
+                    </div>
+                    <button type="button" onclick="topUpTreasury(250)" class="px-2 py-0.5 bg-[#0ABAB5] hover:bg-[#81D8D0] text-black font-extrabold text-[10px]">
+                        +TOPUP $250
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto max-h-48 overflow-y-auto">
+                    <table class="w-full text-left border-collapse text-[10px]">
+                        <thead>
+                            <tr class="bg-[#0E1319] text-gray-400 border-b border-[#1F2937]">
+                                <th class="py-1 px-2">REF</th>
+                                <th class="py-1 px-2">NODE / METHOD</th>
+                                <th class="py-1 px-2 text-right">AMOUNT</th>
+                                <th class="py-1 px-2 text-right">STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="treasury-ledger-body" class="divide-y divide-[#161D26]"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Panel 3B: Automated Pre-Flight QA & Governance Gates -->
+            <section id="pane-qa" class="bb-grid-cell flex flex-col">
+                <div class="bb-header-bar px-2.5 py-1.5 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="bb-key-tiffany">6</span>
+                        <span class="font-extrabold text-[#0ABAB5] tracking-wider">GOVERNANCE &amp; APPROVAL PIPELINE</span>
+                    </div>
+                    <button type="button" onclick="advanceGovernanceGate()" id="btn-gate-step" class="px-2 py-0.5 bg-[#FF9900] text-black font-extrabold text-[10px]">
+                        ADVANCE GATE →
+                    </button>
+                </div>
+
+                <div class="p-2.5 space-y-2 text-[11px]">
+                    <div id="gov-stages-grid" class="grid grid-cols-2 gap-1.5"></div>
+
+                    <div class="p-2 bg-[#050709] border border-[#1E2530] space-y-1 text-[10px]">
+                        <div class="text-[#81D8D0] font-extrabold">AUTOMATED PRE-FLIGHT QA TELEMETRY</div>
+                        <div id="qa-check-linter" class="text-[#00E676]">✓ Policy Linter: Zero banned claims</div>
+                        <div id="qa-check-utm" class="text-[#00E676]">✓ UTM Attribution: Active &amp; reachable</div>
+                        <div id="qa-check-safezone" class="text-[#00E676]">✓ Safe-Zone Guardrails: 9:16 &amp; 4:5 verified</div>
+                        <div id="qa-check-brand" class="text-[#00E676]">✓ Brand Governance: A∞ Identity Locked</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel 3C: Live Supervisor Audit & Command Event Log -->
+            <section class="bb-grid-cell flex-1 flex flex-col">
+                <div class="bb-header-bar px-2.5 py-1.5 flex items-center justify-between">
+                    <span class="font-extrabold text-gray-300 tracking-wider">LIVE TERMINAL AUDIT STREAM</span>
+                    <span class="text-[10px] text-[#FF9900] font-bold">REAL-TIME</span>
+                </div>
+                <div id="terminal-audit-log" class="p-2 space-y-1 max-h-44 overflow-y-auto text-[10px] font-mono bg-[#030405]"></div>
+            </section>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- PANE 4 (FULL-WIDTH 12 COLS): ALIEN OMNISCIENT TELEMETRY & RADAR   -->
+        <!-- ================================================================= -->
+        <section id="pane-alien-radar" class="lg:col-span-12 bb-grid-cell flex flex-col border-[#0ABAB5]/60">
+            <div class="bb-header-bar px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="bb-key-tiffany">7</span>
+                    <span class="font-extrabold text-[#0ABAB5] tracking-widest">ALIEN OMNISCIENT SURVEILLANCE // SUB-MILLISECOND DOM, VISITOR &amp; ANOMALY MATRIX</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 text-[10px]">
+                    <button type="button" onclick="simulateAnomalyDrill('BOT_SCRAPER')" class="px-2 py-0.5 bg-[#1F1214] hover:bg-[#FF3B30] hover:text-black border border-[#FF3B30]/60 text-[#FF3B30] font-extrabold">
+                        ⚡ SIMULATE BOT FLOOD
+                    </button>
+                    <button type="button" onclick="simulateAnomalyDrill('CPM_SPIKE')" class="px-2 py-0.5 bg-[#1F1A10] hover:bg-[#FF9900] hover:text-black border border-[#FF9900]/60 text-[#FF9900] font-extrabold">
+                        ⚡ SIMULATE CPM SURGE
+                    </button>
+                    <button type="button" onclick="simulateAnomalyDrill('ESCROW_BREACH')" class="px-2 py-0.5 bg-[#1F1214] hover:bg-[#FF3B30] hover:text-black border border-[#FF3B30]/60 text-[#FF3B30] font-extrabold">
+                        ⚡ SIMULATE UNAUTHORIZED DRAIN
+                    </button>
+                    <button type="button" id="btn-auto-shield" onclick="toggleAutoShield()" class="px-2 py-0.5 bg-[#00E676] text-black font-extrabold">
+                        🛡 AUTO-SHIELD: ACTIVE
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#1E2530] bg-[#040608]">
+                <!-- Col 1 (3 cols): Live 360° Orbital Threat & Traffic Radar Canvas -->
+                <div class="lg:col-span-3 p-2.5 flex flex-col items-center justify-between bg-[#020304]">
+                    <div class="w-full flex items-center justify-between text-[10px] mb-1">
+                        <span class="text-[#0ABAB5] font-extrabold">360° NEURAL RADAR</span>
+                        <span id="radar-blip-count" class="text-[#00E676] font-bold">14 NODES TRACKED</span>
+                    </div>
+                    <canvas id="alien-radar-canvas" width="240" height="210" class="w-full max-w-[250px] h-[210px] block"></canvas>
+                    <div class="w-full grid grid-cols-3 gap-1 pt-1.5 text-center text-[9px] border-t border-[#141B24]">
+                        <div><span class="text-gray-500 block">DOM MUTATIONS</span><span id="stat-dom-mutations" class="text-[#81D8D0] font-extrabold">0</span></div>
+                        <div><span class="text-gray-500 block">POINTER EVENTS</span><span id="stat-pointer-events" class="text-[#FF9900] font-extrabold">0</span></div>
+                        <div><span class="text-gray-500 block">PACKET LATENCY</span><span id="stat-net-latency" class="text-[#00E676] font-extrabold">11ms</span></div>
+                    </div>
+                </div>
+
+                <!-- Col 2 (5 cols): Live Visitor Session & Geo-Telemetry Surveillance Matrix -->
+                <div class="lg:col-span-5 p-2.5 flex flex-col">
+                    <div class="flex items-center justify-between text-[10px] mb-1.5">
+                        <span class="text-[#FF9900] font-extrabold">LIVE WEBSITE VISITOR &amp; CONVERSION TELEMETRY</span>
+                        <span class="text-[#81D8D0] font-bold">KLA • NBO • DAR • LDN</span>
+                    </div>
+                    <div class="overflow-x-auto max-h-56 overflow-y-auto border border-[#161D26]">
+                        <table class="w-full text-left border-collapse text-[10px]">
+                            <thead>
+                                <tr class="bg-[#0C1016] text-gray-400 border-b border-[#1E2530]">
+                                    <th class="py-1 px-2">SESSION / IP</th>
+                                    <th class="py-1 px-2">GEO / DEVICE</th>
+                                    <th class="py-1 px-2">ACTIVE ROUTE</th>
+                                    <th class="py-1 px-2 text-right">INTENT</th>
+                                    <th class="py-1 px-2 text-right">STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="visitor-telemetry-body" class="divide-y divide-[#131921]"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Col 3 (4 cols): Sub-Millisecond DOM, Input & Network Packet Sniffer -->
+                <div class="lg:col-span-4 p-2.5 flex flex-col">
+                    <div class="flex items-center justify-between text-[10px] mb-1.5">
+                        <span class="text-[#0ABAB5] font-extrabold">MICRO-EVENT &amp; DOM PACKET SNIFFER</span>
+                        <button type="button" onclick="clearPacketSniffer()" class="text-gray-400 hover:text-white underline text-[9px]">PURGE</button>
+                    </div>
+                    <div id="micro-packet-stream" class="flex-1 max-h-56 overflow-y-auto space-y-1 p-1.5 bg-[#020304] border border-[#161D26] text-[10px] font-mono"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- BLOOMBERG STATUS FOOTER BAR                                           -->
+    <!-- ===================================================================== -->
+    <footer class="bg-[#050709] border-t border-[#1E2530] px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[10px] text-gray-400">
+        <div class="flex items-center gap-3">
+            <span class="text-[#FF9900] font-extrabold">MALAIKA ADS // BLOOMBERG SUPERVISORY TERMINAL</span>
+            <span>NODE: KAMPALA, UGANDA (hello@malaikaads.ug • +256 772 840 910)</span>
+        </div>
+        <div class="flex items-center gap-3">
+            <span class="text-[#0ABAB5]">MOTTO: CREATE WITH US</span>
+            <span class="text-[#00E676]">2026 RATE ENGINE ACTIVE</span>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- TERMINAL EXECUTION CONFIRMATION MODAL (ZERO NATIVE ALERTS)            -->
+    <!-- ===================================================================== -->
+    <div id="exec-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+        <div class="bg-[#0A0D10] border-2 border-[#FF9900] max-w-lg w-full p-4 space-y-3 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-[#1E2530] pb-2">
+                <span id="exec-modal-title" class="text-xs font-extrabold text-[#FF9900] tracking-wider">DISPATCH ORDER EXECUTED</span>
+                <button type="button" onclick="closeExecModal()" class="px-2 py-0.5 bg-[#1F2937] text-white font-bold text-xs">✕</button>
+            </div>
+            <div id="exec-modal-body" class="text-xs text-gray-200 space-y-2"></div>
+            <div class="flex justify-end pt-2">
+                <button type="button" onclick="closeExecModal()" class="px-4 py-1.5 bg-[#0ABAB5] text-black font-extrabold text-xs">ACKNOWLEDGE &lt;GO&gt;</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // CORE PROJECT DATA MODEL (EXTRACTED & UPGRADED FROM MALAIKA ADS DARK MODE)
+        // =========================================================================
+        const FX_UGX_PER_USD = 3700;
+
+        let TREASURY = {
+            walletUsd: 800.00,
+            escrowUsd: 300.00,
+            settledPayoutsUsd: 1400.00
+        };
+
+        const NETWORKS = [
+            { id: 'meta', ticker: 'MLK.META', name: 'Meta Ads', cpm: 14.19, cpc: 0.92, mult: 1.15, chg: +1.42, active: true },
+            { id: 'instagram', ticker: 'MLK.INST', name: 'Instagram Ads', cpm: 9.46, cpc: 1.28, mult: 1.04, chg: +0.85, active: true },
+            { id: 'facebook', ticker: 'MLK.FBOOK', name: 'Facebook Ads', cpm: 8.90, cpc: 0.72, mult: 1.00, chg: -0.34, active: true },
+            { id: 'tiktok', ticker: 'MLK.TTOK', name: 'TikTok Ads', cpm: 13.26, cpc: 0.85, mult: 1.08, chg: +2.18, active: true },
+            { id: 'youtube', ticker: 'MLK.YTUB', name: 'YouTube Ads', cpm: 4.80, cpc: 0.54, mult: 0.92, chg: +0.41, active: false },
+            { id: 'linkedin', ticker: 'MLK.LNKD', name: 'LinkedIn Ads', cpm: 39.48, cpc: 5.58, mult: 1.48, chg: -0.62, active: false },
+            { id: 'x', ticker: 'MLK.XCOR', name: 'X Ads', cpm: 5.20, cpc: 0.65, mult: 0.94, chg: +0.19, active: false },
+            { id: 'snapchat', ticker: 'MLK.SNAP', name: 'Snapchat Ads', cpm: 5.84, cpc: 0.52, mult: 0.96, chg: +0.77, active: false }
+        ];
+
+        let HANDLE_NODES = [
+            { id: 'h1', handle: '@malaikaads.official', platform: 'meta', followersK: 64.2, active: true },
+            { id: 'h2', handle: '@malaikaads.gram', platform: 'instagram', followersK: 48.9, active: true },
+            { id: 'h3', handle: 'Malaika Ads Network Page', platform: 'facebook', followersK: 52.0, active: true },
+            { id: 'h4', handle: '@malaikaads.tok', platform: 'tiktok', followersK: 91.5, active: true },
+            { id: 'h5', handle: '@malaikaads.b2b', platform: 'linkedin', followersK: 19.4, active: false }
+        ];
+
+        let SETTLEMENT_LEDGER = [
+            { ref: 'MLK-8841', node: 'Meta & IG • @kampalastride', method: 'MoMo / Card', usd: 118.50, status: 'SETTLED' },
+            { ref: 'MLK-8836', node: 'TikTok • @kampalastride.tok', method: 'MLK Wallet', usd: 79.55, status: 'SETTLED' },
+            { ref: 'MLK-8829', node: 'Facebook • Kampala Stride', method: 'Escrow Hold', usd: 89.00, status: 'IN FLIGHT' }
+        ];
+
+        const GOV_STAGES = ['DRAFT', 'INTERNAL QA', 'CLIENT REVIEW', 'APPROVED LOCK'];
+        let currentGovStage = 0;
+        let allocationMode = 'per_platform';
+        let flightDays = 5;
+        let cpmHistory = [11.10, 11.24, 11.18, 11.35, 11.42, 11.29, 11.51, 11.48, 11.62, 11.45, 11.58, 11.45];
+
+        function fmtUsd(v) {
+            return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function fmtUgx(usd) {
+            return 'UGX ' + Math.round(usd * FX_UGX_PER_USD).toLocaleString('en-US');
+        }
+
+        function logAudit(msg, tone = 'info') {
+            const logEl = document.getElementById('terminal-audit-log');
+            if (!logEl) return;
+            const now = new Date().toLocaleTimeString('en-GB', { hour12: false });
+            const color = tone === 'warn' ? 'text-[#FF9900]' : (tone === 'ok' ? 'text-[#00E676]' : 'text-[#81D8D0]');
+            const row = document.createElement('div');
+            row.className = 'border-b border-[#11161C] pb-0.5';
+            row.innerHTML = `<span class="text-gray-500">[${now}]</span> <span class="${color}">${msg}</span>`;
+            logEl.prepend(row);
+        }
+
+        // =========================================================================
+        // REAL-TIME EAT CLOCK & LIVE EXCHANGE TICKER SIMULATION
+        // =========================================================================
+        function updateClock() {
+            const clockEl = document.getElementById('eat-clock');
+            if (!clockEl) return;
+            const now = new Date();
+            clockEl.textContent = now.toLocaleTimeString('en-GB', { hour12: false }) + ' EAT';
+        }
+
+        function renderTickerStrip() {
+            const strip = document.getElementById('live-ticker-strip');
+            if (!strip) return;
+            strip.innerHTML = NETWORKS.map(n => {
+                const up = n.chg >= 0;
+                return `
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="text-[#FF9900]">${n.ticker}</span>
+                        <span class="text-white">${fmtUsd(n.cpm)}</span>
+                        <span class="${up ? 'text-[#00E676]' : 'text-[#FF3B30]'}">${up ? '▲' : '▼'}${Math.abs(n.chg).toFixed(2)}%</span>
+                    </span>
+                `;
+            }).join('<span class="text-gray-700">|</span>');
+        }
+
+        function simulateMarketTick() {
+            const idx = Math.floor(Math.random() * NETWORKS.length);
+            const net = NETWORKS[idx];
+            const delta = (Math.random() - 0.48) * 0.14;
+            net.cpm = Math.max(2.50, +(net.cpm + delta).toFixed(2));
+            net.chg = +(net.chg + delta * 1.8).toFixed(2);
+
+            const activeNets = NETWORKS.filter(n => n.active);
+            const avgCpm = activeNets.reduce((s, n) => s + n.cpm, 0) / Math.max(1, activeNets.length);
+            cpmHistory.push(+avgCpm.toFixed(2));
+            if (cpmHistory.length > 28) cpmHistory.shift();
+
+            renderTickerStrip();
+            renderExchangeTable(net.id, delta >= 0);
+            drawSparklineChart();
+            recalculateTerminal(false);
+        }
+
+        // =========================================================================
+        // RENDER 8-NETWORK EXCHANGE TABLE & SPARKLINE CHART
+        // =========================================================================
+        function renderExchangeTable(flashId = null, isUp = true) {
+            const tbody = document.getElementById('exchange-table-body');
+            if (!tbody) return;
+
+            tbody.innerHTML = NETWORKS.map(n => {
+                const flashClass = n.id === flashId ? (isUp ? 'tick-up' : 'tick-down') : '';
+                const up = n.chg >= 0;
+                return `
+                    <tr class="${flashClass} hover:bg-[#111720] transition-colors">
+                        <td class="py-1.5 px-2">
+                            <div class="font-extrabold text-white">${n.ticker}</div>
+                            <div class="text-[10px] text-gray-400">${n.name} (×${n.mult.toFixed(2)})</div>
+                        </td>
+                        <td class="py-1.5 px-2 text-right font-extrabold text-[#81D8D0]">${fmtUsd(n.cpm)}</td>
+                        <td class="py-1.5 px-2 text-right text-gray-300">${Math.round(n.cpm * FX_UGX_PER_USD).toLocaleString()}</td>
+                        <td class="py-1.5 px-2 text-right text-gray-300">${fmtUsd(n.cpc)}</td>
+                        <td class="py-1.5 px-2 text-right font-bold ${up ? 'text-[#00E676]' : 'text-[#FF3B30]'}">
+                            ${up ? '+' : ''}${n.chg.toFixed(2)}%
+                        </td>
+                        <td class="py-1.5 px-2 text-center">
+                            <button type="button" onclick="toggleNetwork('${n.id}')" class="px-2 py-0.5 text-[10px] font-extrabold ${n.active ? 'bg-[#00E676] text-black' : 'bg-[#1F2937] text-gray-400'}">
+                                ${n.active ? 'LIVE' : 'OFF'}
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function drawSparklineChart() {
+            const canvas = document.getElementById('cpm-sparkline-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            if (rect.width > 0) {
+                canvas.width = Math.round(rect.width * dpr);
+                canvas.height = Math.round(105 * dpr);
+            }
+            const w = canvas.width / dpr;
+            const h = canvas.height / dpr;
+            ctx.save();
+            ctx.scale(dpr, dpr);
+            ctx.clearRect(0, 0, w, h);
+
+            // Grid lines
+            ctx.strokeStyle = '#141B24';
+            ctx.lineWidth = 1;
+            for (let y = 20; y < h; y += 22) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+                ctx.stroke();
+            }
+
+            if (cpmHistory.length < 2) {
+                ctx.restore();
+                return;
+            }
+
+            const minV = Math.min(...cpmHistory) - 0.3;
+            const maxV = Math.max(...cpmHistory) + 0.3;
+            const span = Math.max(0.5, maxV - minV);
+
+            const stepX = (w - 24) / (cpmHistory.length - 1);
+
+            // Area fill
+            ctx.beginPath();
+            cpmHistory.forEach((val, i) => {
+                const x = 12 + i * stepX;
+                const y = h - 14 - ((val - minV) / span) * (h - 28);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.strokeStyle = '#0ABAB5';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.lineTo(12 + (cpmHistory.length - 1) * stepX, h - 10);
+            ctx.lineTo(12, h - 10);
+            ctx.closePath();
+            const grad = ctx.createLinearGradient(0, 0, 0, h);
+            grad.addColorStop(0, 'rgba(10, 186, 181, 0.28)');
+            grad.addColorStop(1, 'rgba(10, 186, 181, 0.0)');
+            ctx.fillStyle = grad;
+            ctx.fill();
+
+            // Last price dot & label
+            const lastVal = cpmHistory[cpmHistory.length - 1];
+            const lastX = 12 + (cpmHistory.length - 1) * stepX;
+            const lastY = h - 14 - ((lastVal - minV) / span) * (h - 28);
+            ctx.fillStyle = '#FF9900';
+            ctx.beginPath();
+            ctx.arc(lastX, lastY, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#FF9900';
+            ctx.font = 'bold 10px "JetBrains Mono", monospace';
+            ctx.fillText(`IDX: $${lastVal.toFixed(2)}`, 10, 13);
+
+            ctx.restore();
+        }
+
+        function toggleNetwork(id) {
+            const target = NETWORKS.find(n => n.id === id);
+            if (!target) return;
+            const activeCount = NETWORKS.filter(n => n.active).length;
+            if (target.active && activeCount === 1) {
+                logAudit('BLOCKED: Minimum 1 active network required for routing.', 'warn');
+                return;
+            }
+            target.active = !target.active;
+            logAudit(`NETWORK ${target.ticker} set to ${target.active ? 'LIVE' : 'OFF'}`);
+            recalculateTerminal();
+        }
+
+        function setSoloMeta() {
+            NETWORKS.forEach(n => { n.active = (n.id === 'meta'); });
+            HANDLE_NODES.forEach((h, i) => { h.active = (i === 0); });
+            logAudit('ROUTING MODE: SOLO META (@malaikaads.official)', 'warn');
+            recalculateTerminal();
+        }
+
+        function broadcastAll() {
+            NETWORKS.forEach(n => { n.active = true; });
+            HANDLE_NODES.forEach(h => { h.active = true; });
+            logAudit('ROUTING MODE: FULL 8-NETWORK BROADCAST ACTIVE', 'ok');
+            recalculateTerminal();
+        }
+
+        // =========================================================================
+        // RENDER HANDLE REGISTRY & TREASURY LEDGER
+        // =========================================================================
+        function renderHandlesTable() {
+            const tbody = document.getElementById('handles-table-body');
+            const summary = document.getElementById('handle-node-summary');
+            if (!tbody) return;
+
+            const activeNodes = HANDLE_NODES.filter(h => h.active);
+            const totalFollowers = activeNodes.reduce((s, h) => s + h.followersK, 0);
+
+            if (summary) summary.textContent = `${activeNodes.length}/${HANDLE_NODES.length} NODES (${totalFollowers.toFixed(1)}K)`;
+            document.getElementById('kpi-handles-ratio').textContent = `${activeNodes.length} / ${HANDLE_NODES.length} LIVE`;
+            document.getElementById('kpi-total-followers').textContent = `${totalFollowers.toFixed(1)}K FOLLOWERS`;
+
+            tbody.innerHTML = HANDLE_NODES.map(h => {
+                const net = NETWORKS.find(n => n.id === h.platform) || NETWORKS[0];
+                const estYieldUsd = +(h.followersK * 0.35 * net.mult).toFixed(2);
+                return `
+                    <tr class="hover:bg-[#111720]">
+                        <td class="py-1.5 px-2 font-bold text-white">${h.handle}</td>
+                        <td class="py-1.5 px-2 uppercase text-[#FF9900]">${h.platform}</td>
+                        <td class="py-1.5 px-2 text-right text-[#81D8D0]">${h.followersK.toFixed(1)}K</td>
+                        <td class="py-1.5 px-2 text-right text-gray-300">${fmtUsd(estYieldUsd)}</td>
+                        <td class="py-1.5 px-2 text-center">
+                            <button type="button" onclick="toggleHandleNode('${h.id}')" class="px-2 py-0.5 text-[10px] font-extrabold ${h.active ? 'bg-[#0ABAB5] text-black' : 'bg-[#1F2937] text-gray-400'}">
+                                ${h.active ? 'ON' : 'OFF'}
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function toggleHandleNode(id) {
+            const node = HANDLE_NODES.find(h => h.id === id);
+            if (!node) return;
+            node.active = !node.active;
+            logAudit(`HANDLE NODE ${node.handle} toggled ${node.active ? 'ON' : 'OFF'}`);
+            recalculateTerminal();
+        }
+
+        function registerNewHandle(event) {
+            event.preventDefault();
+            const handleIn = document.getElementById('term-new-handle');
+            const platIn = document.getElementById('term-new-platform');
+            const follIn = document.getElementById('term-new-followers');
+            let raw = handleIn.value.trim();
+            if (!raw) return;
+            if (!raw.startsWith('@')) raw = '@' + raw;
+            const followersK = parseFloat(follIn.value) || 15.0;
+
+            HANDLE_NODES.push({
+                id: 'h' + Date.now(),
+                handle: raw,
+                platform: platIn.value,
+                followersK,
+                active: true
+            });
+            const net = NETWORKS.find(n => n.id === platIn.value);
+            if (net) net.active = true;
+
+            handleIn.value = '';
+            logAudit(`BOUND NEW CREATOR NODE: ${raw} (${platIn.value.toUpperCase()})`, 'ok');
+            recalculateTerminal();
+        }
+
+        function renderTreasuryLedger() {
+            document.getElementById('kpi-wallet-ugx').textContent = fmtUgx(TREASURY.walletUsd);
+            document.getElementById('kpi-wallet-usd').textContent = `${fmtUsd(TREASURY.walletUsd)} USD`;
+            document.getElementById('kpi-escrow-ugx').textContent = fmtUgx(TREASURY.escrowUsd);
+            document.getElementById('kpi-escrow-usd').textContent = `${fmtUsd(TREASURY.escrowUsd)} USD`;
+            document.getElementById('kpi-payouts-ugx').textContent = fmtUgx(TREASURY.settledPayoutsUsd);
+            document.getElementById('kpi-payouts-usd').textContent = `${fmtUsd(TREASURY.settledPayoutsUsd)} USD`;
+
+            const tbody = document.getElementById('treasury-ledger-body');
+            if (!tbody) return;
+            tbody.innerHTML = SETTLEMENT_LEDGER.map(tx => `
+                <tr class="hover:bg-[#111720]">
+                    <td class="py-1.5 px-2 font-bold text-[#81D8D0]">${tx.ref}</td>
+                    <td class="py-1.5 px-2">
+                        <div class="text-white font-semibold truncate max-w-[130px]">${tx.node}</div>
+                        <div class="text-[9px] text-gray-500">${tx.method}</div>
+                    </td>
+                    <td class="py-1.5 px-2 text-right font-bold text-white">
+                        <div>${fmtUsd(tx.usd)}</div>
+                        <div class="text-[9px] text-gray-400">${fmtUgx(tx.usd)}</div>
+                    </td>
+                    <td class="py-1.5 px-2 text-right">
+                        <span class="px-1.5 py-0.5 font-extrabold text-[9px] ${tx.status === 'SETTLED' ? 'bg-[#00E676]/20 text-[#00E676]' : 'bg-[#FF9900]/20 text-[#FF9900]'}">
+                            ${tx.status}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function topUpTreasury(usdAmount) {
+            TREASURY.walletUsd += usdAmount;
+            const ref = 'MLK-' + Math.floor(8850 + Math.random() * 140);
+            SETTLEMENT_LEDGER.unshift({
+                ref,
+                node: 'Treasury Top-Up • KLA Node',
+                method: 'MoMo / Wire',
+                usd: usdAmount,
+                status: 'SETTLED'
+            });
+            logAudit(`TREASURY TOP-UP: +${fmtUsd(usdAmount)} (${fmtUgx(usdAmount)}) [${ref}]`, 'ok');
+            renderTreasuryLedger();
+        }
+
+        // =========================================================================
+        // CALCULATOR, GOVERNANCE PIPELINE & QA LINTER
+        // =========================================================================
+        function setAllocationMode(mode) {
+            allocationMode = mode;
+            const bPer = document.getElementById('btn-alloc-per');
+            const bSplit = document.getElementById('btn-alloc-split');
+            if (mode === 'per_platform') {
+                bPer.className = 'py-1 px-2 bg-[#FF9900] text-black font-extrabold text-[10px]';
+                bSplit.className = 'py-1 px-2 bg-[#141A22] text-gray-300 border border-[#2D3748] font-bold text-[10px]';
+            } else {
+                bSplit.className = 'py-1 px-2 bg-[#FF9900] text-black font-extrabold text-[10px]';
+                bPer.className = 'py-1 px-2 bg-[#141A22] text-gray-300 border border-[#2D3748] font-bold text-[10px]';
+            }
+            recalculateTerminal();
+        }
+
+        function stepDuration(delta) {
+            flightDays = Math.max(1, Math.min(60, flightDays + delta));
+            document.getElementById('term-duration-val').textContent = `${flightDays} DAY${flightDays > 1 ? 'S' : ''}`;
+            recalculateTerminal();
+        }
+
+        function runGovernanceAndQA() {
+            const headline = document.getElementById('term-headline')?.value || '';
+            const copy = document.getElementById('term-copy')?.value || '';
+            const url = document.getElementById('term-url')?.value || '';
+            document.getElementById('term-copy-len').textContent = `${copy.length} / 280`;
+
+            const banned = `${headline} ${copy}`.match(/\b(guaranteed|#1|100% free|miracle|cure)\b/gi);
+            const hasUtm = /utm_source=|utm_campaign=/.test(url) && /^https?:\/\/.+/.test(url);
+
+            const linterEl = document.getElementById('qa-check-linter');
+            const utmEl = document.getElementById('qa-check-utm');
+            const qaKpi = document.getElementById('kpi-qa-status');
+
+            if (banned) {
+                linterEl.className = 'text-[#FF3B30] font-bold';
+                linterEl.textContent = `⚠ Policy Alert: Restricted token "${banned[0]}"`;
+            } else {
+                linterEl.className = 'text-[#00E676]';
+                linterEl.textContent = '✓ Policy Linter: Zero banned claims';
+            }
+
+            if (!hasUtm) {
+                utmEl.className = 'text-[#FF9900] font-bold';
+                utmEl.textContent = '⚠ UTM Warning: Missing utm_source/utm_campaign';
+            } else {
+                utmEl.className = 'text-[#00E676]';
+                utmEl.textContent = '✓ UTM Attribution: Active & reachable';
+            }
+
+            if (!banned && hasUtm) {
+                qaKpi.className = 'text-sm font-extrabold text-[#00E676] mt-0.5';
+                qaKpi.textContent = 'PRE-FLIGHT PASS';
+            } else {
+                qaKpi.className = 'text-sm font-extrabold text-[#FF9900] mt-0.5';
+                qaKpi.textContent = 'REVIEW QA FLAGS';
+            }
+
+            const grid = document.getElementById('gov-stages-grid');
+            if (grid) {
+                grid.innerHTML = GOV_STAGES.map((st, idx) => {
+                    const isCur = idx === currentGovStage;
+                    const isDone = idx < currentGovStage;
+                    return `
+                        <div class="p-1.5 border text-center text-[10px] font-extrabold ${isCur ? 'bg-[#FF9900] text-black border-[#FF9900]' : (isDone ? 'bg-[#0ABAB5]/20 text-[#81D8D0] border-[#0ABAB5]' : 'bg-[#050709] text-gray-500 border-[#1E2530]')}">
+                            0${idx + 1}. ${st}
+                        </div>
+                    `;
+                }).join('');
+            }
+            document.getElementById('kpi-gate-pill').textContent = GOV_STAGES[currentGovStage];
+            const locked = currentGovStage === GOV_STAGES.length - 1;
+            document.getElementById('ticket-lock-indicator').textContent = locked ? 'LOCKED (APPROVED)' : 'UNLOCKED';
+            document.getElementById('ticket-lock-indicator').className = locked ? 'text-[10px] font-extrabold text-[#FF9900]' : 'text-[10px] font-extrabold text-[#00E676]';
+        }
+
+        function advanceGovernanceGate() {
+            if (currentGovStage < GOV_STAGES.length - 1) {
+                currentGovStage++;
+                logAudit(`GOVERNANCE GATE ADVANCED → ${GOV_STAGES[currentGovStage]}`, 'ok');
+            } else {
+                currentGovStage = 0;
+                logAudit('GOVERNANCE GATE RESET → DRAFT', 'warn');
+            }
+            runGovernanceAndQA();
+        }
+
+        function recalculateTerminal(fullRender = true) {
+            const baseUsd = parseFloat(document.getElementById('term-budget-slider')?.value || 20);
+            document.getElementById('term-budget-readout').textContent = `${fmtUsd(baseUsd)} / ${fmtUgx(baseUsd)}`;
+
+            const activeNets = NETWORKS.filter(n => n.active);
+            const activeHandles = HANDLE_NODES.filter(h => h.active);
+
+            let dailyBurnUsd = 0;
+            let dailyReach = 0;
+            let cpmSum = 0;
+
+            activeNets.forEach(n => {
+                const netHandles = Math.max(1, activeHandles.filter(h => h.platform === n.id).length);
+                const alloc = allocationMode === 'split' ? (baseUsd / activeNets.length) : baseUsd;
+                const factor = 1 + 0.05 * Math.max(0, netHandles - 1);
+                const platDaily = alloc * n.mult * factor;
+                dailyBurnUsd += platDaily;
+                dailyReach += (platDaily / n.cpm) * 1000;
+                cpmSum += n.cpm;
+            });
+
+            const totalCommitmentUsd = dailyBurnUsd * flightDays;
+            const totalReach = Math.round(dailyReach * flightDays);
+            const blendedCpm = cpmSum / Math.max(1, activeNets.length);
+
+            document.getElementById('kpi-blended-cpm').textContent = `${fmtUsd(blendedCpm)} / 1K`;
+            document.getElementById('term-daily-burn').textContent = `${fmtUsd(dailyBurnUsd)} (${fmtUgx(dailyBurnUsd)})`;
+            document.getElementById('term-est-impressions').textContent = `${totalReach.toLocaleString()} REACH`;
+            document.getElementById('term-total-commitment').textContent = `${fmtUsd(totalCommitmentUsd)} (${fmtUgx(totalCommitmentUsd)})`;
+
+            if (fullRender) {
+                renderExchangeTable();
+                renderHandlesTable();
+                renderTreasuryLedger();
+                runGovernanceAndQA();
+            }
+            return { dailyBurnUsd, totalCommitmentUsd, totalReach, activeNets, activeHandles };
+        }
+
+        // =========================================================================
+        // ORDER EXECUTION, ESCROW LOCK & BLOOMBERG COMMAND PARSER
+        // =========================================================================
+        function allocateToEscrow() {
+            const stats = recalculateTerminal(false);
+            if (TREASURY.walletUsd < stats.totalCommitmentUsd) {
+                logAudit(`INSUFFICIENT LIQUIDITY: Need ${fmtUsd(stats.totalCommitmentUsd)}, Wallet has ${fmtUsd(TREASURY.walletUsd)}`, 'warn');
+                openExecModal('INSUFFICIENT LIQUID WALLET', `<p class="text-[#FF3B30] font-bold">Required commitment ${fmtUsd(stats.totalCommitmentUsd)} (${fmtUgx(stats.totalCommitmentUsd)}) exceeds available wallet balance (${fmtUsd(TREASURY.walletUsd)}). Run <span class="text-[#FF9900]">TOPUP 500 &lt;GO&gt;</span> first.</p>`);
+                return;
+            }
+            TREASURY.walletUsd -= stats.totalCommitmentUsd;
+            TREASURY.escrowUsd += stats.totalCommitmentUsd;
+            const ref = 'MLK-' + Math.floor(8850 + Math.random() * 140);
+            SETTLEMENT_LEDGER.unshift({
+                ref,
+                node: `${stats.activeNets.length} Nets • ${stats.activeHandles.length} Handles`,
+                method: 'Escrow Lock',
+                usd: stats.totalCommitmentUsd,
+                status: 'IN FLIGHT'
+            });
+            logAudit(`ESCROW LOCKED: ${fmtUsd(stats.totalCommitmentUsd)} [${ref}]`, 'ok');
+            recalculateTerminal();
+        }
+
+        function executeCampaignDispatch() {
+            const stats = recalculateTerminal(false);
+            const headline = document.getElementById('term-headline').value;
+            const ref = 'MLK-' + Math.floor(8850 + Math.random() * 140);
+
+            if (TREASURY.walletUsd >= stats.totalCommitmentUsd) {
+                TREASURY.walletUsd -= stats.totalCommitmentUsd;
+                TREASURY.settledPayoutsUsd += stats.totalCommitmentUsd;
+            }
+
+            SETTLEMENT_LEDGER.unshift({
+                ref,
+                node: `${stats.activeNets.map(n => n.name.replace(' Ads', '')).join('+')}`,
+                method: 'Direct Dispatch',
+                usd: stats.totalCommitmentUsd,
+                status: 'SETTLED'
+            });
+
+            logAudit(`DISPATCH EXECUTED [${ref}]: ${stats.activeNets.length} Networks | ${fmtUsd(stats.totalCommitmentUsd)}`, 'ok');
+            recalculateTerminal();
+
+            openExecModal(`CAMPAIGN DISPATCH CONFIRMED // ${ref}`, `
+                <div class="p-2.5 bg-[#050709] border border-[#1E2530] space-y-1.5">
+                    <div class="flex justify-between"><span class="text-gray-400">HEADLINE:</span><span class="font-bold text-white">${headline}</span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">ACTIVE NETWORKS:</span><span class="text-[#0ABAB5] font-bold">${stats.activeNets.map(n => n.ticker).join(', ')}</span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">TARGET HANDLES:</span><span class="text-[#81D8D0] font-bold">${stats.activeHandles.map(h => h.handle).join(', ')}</span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">FLIGHT &amp; REACH:</span><span class="text-white font-bold">${flightDays} DAYS • ~${stats.totalReach.toLocaleString()} IMPRESSIONS</span></div>
+                    <div class="flex justify-between border-t border-[#1E2530] pt-1"><span class="text-[#FF9900] font-extrabold">SETTLED TOTAL:</span><span class="text-[#00E676] font-extrabold">${fmtUsd(stats.totalCommitmentUsd)} (${fmtUgx(stats.totalCommitmentUsd)})</span></div>
+                </div>
+            `);
+        }
+
+        function handleCommandSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('terminal-cmd-input');
+            const raw = input.value.trim();
+            if (!raw) return;
+            execCommand(raw);
+            input.value = '';
+        }
+
+        function execCommand(rawCmd) {
+            const cmd = rawCmd.trim().toUpperCase();
+            const feedback = document.getElementById('cmd-feedback');
+
+            if (cmd === 'HELP') {
+                feedback.textContent = 'CMDS: BROADCAST ALL | SOLO META | TOPUP 500 | APPROVE ALL | SIMULATE 14D | DISPATCH';
+                openExecModal('MLK-TERM COMMAND REFERENCE', `
+                    <ul class="space-y-1 text-[11px]">
+                        <li><span class="text-[#FF9900] font-bold">BROADCAST ALL</span> — Activate all 8 ad networks &amp; all creator handles</li>
+                        <li><span class="text-[#FF9900] font-bold">SOLO META</span> — Isolate routing to Meta Ads &amp; primary handle</li>
+                        <li><span class="text-[#FF9900] font-bold">TOPUP [USD]</span> — Credit liquid USD/UGX funds to Malaika wallet</li>
+                        <li><span class="text-[#FF9900] font-bold">SIMULATE [N]D</span> — Set flight duration to N days &amp; recalculate yield</li>
+                        <li><span class="text-[#FF9900] font-bold">APPROVE ALL</span> — Fast-track governance gate to APPROVED LOCK</li>
+                        <li><span class="text-[#FF9900] font-bold">DISPATCH</span> — Execute live multi-network ad campaign</li>
+                    </ul>
+                `);
+            } else if (cmd === 'BROADCAST ALL') {
+                broadcastAll();
+                feedback.textContent = 'EXECUTED: BROADCAST ALL (8 NETWORKS LIVE)';
+            } else if (cmd === 'SOLO META') {
+                setSoloMeta();
+                feedback.textContent = 'EXECUTED: SOLO META ROUTING';
+            } else if (cmd.startsWith('TOPUP')) {
+                const amt = parseFloat(cmd.replace(/[^0-9.]/g, '')) || 250;
+                topUpTreasury(amt);
+                feedback.textContent = `CREDITED +${fmtUsd(amt)} TO WALLET`;
+            } else if (cmd.startsWith('SIMULATE')) {
+                const days = parseInt(cmd.replace(/[^0-9]/g, ''), 10) || 7;
+                flightDays = Math.max(1, Math.min(60, days));
+                document.getElementById('term-duration-val').textContent = `${flightDays} DAYS`;
+                recalculateTerminal();
+                feedback.textContent = `SIMULATING ${flightDays}-DAY FLIGHT`;
+                logAudit(`FLIGHT DURATION SET TO ${flightDays} DAYS`);
+            } else if (cmd === 'APPROVE ALL') {
+                currentGovStage = GOV_STAGES.length - 1;
+                runGovernanceAndQA();
+                feedback.textContent = 'GOVERNANCE LOCKED AT APPROVED FOR LAUNCH';
+                logAudit('EXECUTIVE OVERRIDE: APPROVED FOR LAUNCH', 'ok');
+            } else if (cmd === 'DISPATCH') {
+                executeCampaignDispatch();
+                feedback.textContent = 'DISPATCH ORDER EXECUTED';
+            } else if (cmd === 'MKTS' || cmd === 'HANDLES' || cmd === 'TREASURY' || cmd === 'QA' || cmd === 'RADAR') {
+                const map = { MKTS: 'pane-markets', HANDLES: 'pane-handles', TREASURY: 'pane-treasury', QA: 'pane-qa', RADAR: 'pane-alien-radar' };
+                document.getElementById(map[cmd])?.scrollIntoView({ behavior: 'smooth' });
+                feedback.textContent = `FOCUSED PANE: ${cmd}`;
+            } else if (cmd === 'SHIELD ON') {
+                autoShieldEnabled = true;
+                updateShieldUI();
+                feedback.textContent = 'AUTONOMOUS SHIELD ARMED';
+            } else {
+                feedback.textContent = `UNKNOWN CMD '${cmd}' — TYPE 'HELP'`;
+                logAudit(`UNRECOGNIZED COMMAND: ${cmd}`, 'warn');
+            }
+        }
+
+        // =========================================================================
+        // ALIEN-GRADE OMNISCIENT MONITORING, RADAR & ACOUSTIC SENTRY ENGINE
+        // =========================================================================
+        let acousticSentryOn = true;
+        let autoShieldEnabled = true;
+        let domMutationCount = 0;
+        let pointerEventCount = 0;
+        let radarAngle = 0;
+        let radarBlips = [];
+
+        const LIVE_SESSIONS = [
+            { id: 'SES-904A', geo: 'Kampala, UG • Mobile', route: '/quick-ads (Shoe Drop)', intent: '96% BUY', threat: 'CLEAN' },
+            { id: 'SES-904B', geo: 'Nairobi, KE • Desktop', route: '/pro-studio (Meta+IG)', intent: '89% BUY', threat: 'CLEAN' },
+            { id: 'SES-904C', geo: 'Entebbe, UG • Tablet', route: '/reviews (@nakaserokicks)', intent: '74% LEAD', threat: 'CLEAN' },
+            { id: 'SES-904D', geo: 'Dar es Salaam • Mobile', route: '/quick-ads (Upload)', intent: '91% BUY', threat: 'CLEAN' },
+            { id: 'SES-904E', geo: 'London, UK • Desktop', route: '/payment-dashboards', intent: '82% EXEC', threat: 'CLEAN' }
+        ];
+
+        function playSentryTone(type = 'ping') {
+            if (!acousticSentryOn) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'alert') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(880, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(320, ctx.currentTime + 0.28);
+                    gain.gain.setValueAtTime(0.09, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.31);
+                } else {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(1180, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.03, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.1);
+                }
+            } catch (e) { /* Audio blocked until user gesture */ }
+        }
+
+        function toggleAcousticSentry() {
+            acousticSentryOn = !acousticSentryOn;
+            const btn = document.getElementById('btn-audio-sentry');
+            if (btn) btn.textContent = acousticSentryOn ? '🔊 SONIC ALERT: ON' : '🔇 SONIC ALERT: OFF';
+            if (acousticSentryOn) playSentryTone('ping');
+        }
+
+        function toggleAutoShield() {
+            autoShieldEnabled = !autoShieldEnabled;
+            updateShieldUI();
+            logAudit(`AUTONOMOUS COUNTERMEASURE SHIELD: ${autoShieldEnabled ? 'ACTIVE' : 'MANUAL'}`, autoShieldEnabled ? 'ok' : 'warn');
+        }
+
+        function updateShieldUI() {
+            const btn = document.getElementById('btn-auto-shield');
+            if (!btn) return;
+            btn.textContent = autoShieldEnabled ? '🛡 AUTO-SHIELD: ACTIVE' : '🛡 AUTO-SHIELD: MANUAL';
+            btn.className = autoShieldEnabled
+                ? 'px-2 py-0.5 bg-[#00E676] text-black font-extrabold'
+                : 'px-2 py-0.5 bg-[#FF9900] text-black font-extrabold';
+        }
+
+        function pushMicroPacket(tag, detail, level = 'normal') {
+            const stream = document.getElementById('micro-packet-stream');
+            if (!stream) return;
+            const ms = String(new Date().getMilliseconds()).padStart(3, '0');
+            const ts = new Date().toLocaleTimeString('en-GB', { hour12: false }) + '.' + ms;
+            const color = level === 'crit' ? 'text-[#FF3B30] font-bold' : (level === 'warn' ? 'text-[#FF9900]' : 'text-[#81D8D0]');
+            const div = document.createElement('div');
+            div.className = 'border-b border-[#0F141C] pb-0.5 truncate';
+            div.innerHTML = `<span class="text-gray-600">${ts}</span> <span class="text-[#0ABAB5] font-bold">[${tag}]</span> <span class="${color}">${detail}</span>`;
+            stream.prepend(div);
+            while (stream.children.length > 35) {
+                stream.removeChild(stream.lastChild);
+            }
+        }
+
+        function clearPacketSniffer() {
+            const stream = document.getElementById('micro-packet-stream');
+            if (stream) stream.innerHTML = '';
+        }
+
+        function triggerAlienAlert(title, message, autoRecoverNote) {
+            const ribbon = document.getElementById('alien-alert-ribbon');
+            const textEl = document.getElementById('alien-alert-text');
+            const badge = document.getElementById('alien-threat-badge');
+
+            playSentryTone('alert');
+            logAudit(`🚨 SENTRY INTERCEPT [${title}]: ${message}`, 'warn');
+            pushMicroPacket('ALERT', `${title} -> ${message}`, 'crit');
+
+            if (ribbon && textEl) {
+                ribbon.classList.remove('hidden');
+                textEl.textContent = `${title}: ${message}`;
+            }
+            if (badge) {
+                badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#FF3B30] text-black text-[10px] font-extrabold tracking-widest';
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-black animate-ping"></span><span>THREAT INTERCEPT: DEFCON-1</span>`;
+            }
+
+            if (autoShieldEnabled) {
+                setTimeout(() => {
+                    logAudit(`🛡 AUTO-SHIELD NEUTRALIZED [${title}]: ${autoRecoverNote}`, 'ok');
+                    pushMicroPacket('SHIELD', autoRecoverNote, 'warn');
+                    neutralizeAnomaly();
+                }, 3200);
+            }
+        }
+
+        function neutralizeAnomaly() {
+            dismissAlienAlert();
+            const badge = document.getElementById('alien-threat-badge');
+            if (badge) {
+                badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#0ABAB5]/20 border border-[#0ABAB5] text-[#81D8D0] text-[10px] font-extrabold tracking-widest';
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[#0ABAB5] animate-ping"></span><span>OMNISCIENT RADAR: DEFCON-5</span>`;
+            }
+            radarBlips.forEach(b => { b.hostile = false; });
+        }
+
+        function dismissAlienAlert() {
+            document.getElementById('alien-alert-ribbon')?.classList.add('hidden');
+        }
+
+        function simulateAnomalyDrill(type) {
+            radarBlips.push({
+                angle: Math.random() * Math.PI * 2,
+                dist: 0.35 + Math.random() * 0.45,
+                hostile: true,
+                label: type
+            });
+
+            if (type === 'BOT_SCRAPER') {
+                LIVE_SESSIONS.unshift({ id: 'BOT-99X', geo: 'Unknown Proxy • Headless', route: '/pricing-api-scrape', intent: '0% BOT', threat: 'BLOCKED' });
+                renderVisitorTelemetry();
+                triggerAlienAlert('BOT SCRAPER FLOOD', '420 req/s scraping 2026 UGX/USD rate endpoints', 'Rate-limiter & WAF fingerprint locked on proxy subnet');
+            } else if (type === 'CPM_SPIKE') {
+                const tiktok = NETWORKS.find(n => n.id === 'tiktok');
+                if (tiktok) { tiktok.cpm = +(tiktok.cpm + 3.40).toFixed(2); tiktok.chg = +18.4; }
+                recalculateTerminal();
+                triggerAlienAlert('AUCTION CPM SURGE', 'TikTok Ads CPM spiked +18.4% above Kampala ceiling', 'Auto-bid cap engaged to protect daily UGX burn');
+            } else if (type === 'ESCROW_BREACH') {
+                triggerAlienAlert('UNAUTHORIZED PAYOUT PROBE', 'Unverified handle attempted escrow release on MLK-8829', 'Multi-sig Kampala treasury vault frozen & key rotated');
+            }
+        }
+
+        function renderVisitorTelemetry() {
+            const tbody = document.getElementById('visitor-telemetry-body');
+            if (!tbody) return;
+            tbody.innerHTML = LIVE_SESSIONS.slice(0, 7).map(s => `
+                <tr class="hover:bg-[#0D1218]">
+                    <td class="py-1 px-2 font-bold ${s.threat === 'BLOCKED' ? 'text-[#FF3B30]' : 'text-white'}">${s.id}</td>
+                    <td class="py-1 px-2 text-gray-300">${s.geo}</td>
+                    <td class="py-1 px-2 text-[#81D8D0]">${s.route}</td>
+                    <td class="py-1 px-2 text-right font-bold text-[#FF9900]">${s.intent}</td>
+                    <td class="py-1 px-2 text-right">
+                        <span class="px-1.5 py-0.5 font-extrabold text-[9px] ${s.threat === 'BLOCKED' ? 'bg-[#FF3B30]/20 text-[#FF3B30]' : 'bg-[#00E676]/20 text-[#00E676]'}">
+                            ${s.threat}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function initAlienSurveillance() {
+            for (let i = 0; i < 12; i++) {
+                radarBlips.push({
+                    angle: Math.random() * Math.PI * 2,
+                    dist: 0.2 + Math.random() * 0.72,
+                    hostile: false,
+                    label: 'NODE'
+                });
+            }
+            renderVisitorTelemetry();
+
+            // Sub-millisecond DOM Mutation Observer
+            const observer = new MutationObserver((mutations) => {
+                domMutationCount += mutations.length;
+                const el = document.getElementById('stat-dom-mutations');
+                if (el) el.textContent = domMutationCount.toLocaleString();
+            });
+            observer.observe(document.body, { childList: true, subtree: true, attributes: true });
+
+            // Global User Interaction & Input Sniffer
+            document.addEventListener('click', (e) => {
+                pointerEventCount++;
+                const el = document.getElementById('stat-pointer-events');
+                if (el) el.textContent = pointerEventCount.toLocaleString();
+                const targetTag = e.target.closest('button')?.textContent?.trim().slice(0, 26) || e.target.tagName;
+                pushMicroPacket('CLICK', `Target <${targetTag}> @ (${e.clientX},${e.clientY})`);
+            });
+
+            document.addEventListener('input', (e) => {
+                if (e.target && e.target.id) {
+                    pushMicroPacket('INPUT', `Mutated #${e.target.id} (${String(e.target.value).length} chars)`);
+                }
+            });
+
+            // Live Visitor & Latency Pulse
+            setInterval(() => {
+                const routes = ['/home (Hero 30%)', '/quick-ads (Mobile)', '/pro-studio (Billing)', '/reviews (Shoe ROAS)', '/payment-dashboards'];
+                const cities = ['Kampala, UG • Mobile', 'Nairobi, KE • Desktop', 'Jinja, UG • Mobile', 'Kigali, RW • Desktop', 'Mbarara, UG • Mobile'];
+                const newSes = {
+                    id: 'SES-' + Math.floor(100 + Math.random() * 899),
+                    geo: cities[Math.floor(Math.random() * cities.length)],
+                    route: routes[Math.floor(Math.random() * routes.length)],
+                    intent: `${Math.floor(72 + Math.random() * 27)}% CONV`,
+                    threat: 'CLEAN'
+                };
+                LIVE_SESSIONS.unshift(newSes);
+                if (LIVE_SESSIONS.length > 8) LIVE_SESSIONS.pop();
+                renderVisitorTelemetry();
+
+                const lat = Math.floor(8 + Math.random() * 9);
+                const latEl = document.getElementById('stat-net-latency');
+                if (latEl) latEl.textContent = `${lat}ms`;
+                pushMicroPacket('TELEMETRY', `Session ${newSes.id} active on ${newSes.route}`);
+            }, 3400);
+
+            // 60fps Orbital Radar Sweep Canvas
+            const radarCanvas = document.getElementById('alien-radar-canvas');
+            if (radarCanvas) {
+                const rCtx = radarCanvas.getContext('2d');
+                function renderRadarLoop() {
+                    const w = radarCanvas.width;
+                    const h = radarCanvas.height;
+                    const cx = w / 2;
+                    const cy = h / 2;
+                    const maxR = Math.min(cx, cy) - 10;
+
+                    rCtx.fillStyle = 'rgba(2, 4, 6, 0.24)';
+                    rCtx.fillRect(0, 0, w, h);
+
+                    // Concentric radar rings
+                    rCtx.strokeStyle = 'rgba(10, 186, 181, 0.25)';
+                    rCtx.lineWidth = 1;
+                    [0.33, 0.66, 1.0].forEach(scale => {
+                        rCtx.beginPath();
+                        rCtx.arc(cx, cy, maxR * scale, 0, Math.PI * 2);
+                        rCtx.stroke();
+                    });
+
+                    // Crosshairs
+                    rCtx.beginPath();
+                    rCtx.moveTo(cx - maxR, cy);
+                    rCtx.lineTo(cx + maxR, cy);
+                    rCtx.moveTo(cx, cy - maxR);
+                    rCtx.lineTo(cx, cy + maxR);
+                    rCtx.stroke();
+
+                    // Rotating sweep beam
+                    radarAngle = (radarAngle + 0.035) % (Math.PI * 2);
+                    const grad = rCtx.createConicGradient ? null : null;
+                    rCtx.save();
+                    rCtx.translate(cx, cy);
+                    rCtx.rotate(radarAngle);
+                    const sweepGrad = rCtx.createLinearGradient(0, 0, maxR, 0);
+                    sweepGrad.addColorStop(0, 'rgba(10, 186, 181, 0.45)');
+                    sweepGrad.addColorStop(1, 'rgba(10, 186, 181, 0.02)');
+                    rCtx.fillStyle = sweepGrad;
+                    rCtx.beginPath();
+                    rCtx.moveTo(0, 0);
+                    rCtx.arc(0, 0, maxR, -0.35, 0);
+                    rCtx.closePath();
+                    rCtx.fill();
+                    rCtx.restore();
+
+                    // Render tracked nodes & hostile anomalies
+                    radarBlips.forEach(b => {
+                        b.angle += 0.004;
+                        const bx = cx + Math.cos(b.angle) * (b.dist * maxR);
+                        const by = cy + Math.sin(b.angle) * (b.dist * maxR);
+                        rCtx.fillStyle = b.hostile ? '#FF3B30' : '#00E676';
+                        rCtx.beginPath();
+                        rCtx.arc(bx, by, b.hostile ? 4 : 2.5, 0, Math.PI * 2);
+                        rCtx.fill();
+                    });
+
+                    requestAnimationFrame(renderRadarLoop);
+                }
+                requestAnimationFrame(renderRadarLoop);
+            }
+        }
+
+        function exportTerminalReport() {
+            const payload = {
+                terminal: 'MLK-TERM v2026.4',
+                timestampEAT: new Date().toISOString(),
+                fxUgxPerUsd: FX_UGX_PER_USD,
+                treasury: TREASURY,
+                networks: NETWORKS,
+                handles: HANDLE_NODES,
+                settlementLedger: SETTLEMENT_LEDGER,
+                alienSurveillance: {
+                    domMutations: domMutationCount,
+                    pointerEvents: pointerEventCount,
+                    autoShieldEnabled,
+                    activeSessions: LIVE_SESSIONS
+                }
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `mlk_terminal_telemetry_${Date.now()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            logAudit('EXPORTED FULL TERMINAL & RADAR TELEMETRY JSON', 'ok');
+        }
+
+        function openExecModal(title, htmlBody) {
+            const modal = document.getElementById('exec-modal');
+            const titleEl = document.getElementById('exec-modal-title');
+            const bodyEl = document.getElementById('exec-modal-body');
+            if (titleEl) titleEl.textContent = title;
+            if (bodyEl) bodyEl.innerHTML = htmlBody;
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeExecModal() {
+            document.getElementById('exec-modal')?.classList.add('hidden');
+        }
+
+        function bootBloombergTerminal() {
+            updateClock();
+            setInterval(updateClock, 1000);
+            renderTickerStrip();
+            recalculateTerminal();
+            drawSparklineChart();
+            initAlienSurveillance();
+            logAudit('MLK-TERM v2026.4 INITIALIZED // KAMPALA NODE ONLINE', 'ok');
+            logAudit('ALIEN OMNISCIENT RADAR & DOM SNIFFER ARMED (DEFCON-5)', 'ok');
+            logAudit('LOADED 8 AD NETWORK BENCHMARKS & 5 CREATOR HANDLE NODES');
+            setInterval(simulateMarketTick, 2400);
+            window.addEventListener('resize', drawSparklineChart);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootBloombergTerminal);
+        } else {
+            bootBloombergTerminal();
+        }
+    </script>
+</body>
+</html>
